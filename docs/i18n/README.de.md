@@ -97,6 +97,7 @@ Alle Paths, die MediaMTX kennt — als Raster mit 2 bis 4 Spalten.
 - **Live-Telemetrie.** Codecs, Zuschauerzahl und Laufzeit, direkt aus der Path-Liste.
 - **Ehrlicher Aufnahmestatus.** Kacheln zeigen, ob ein Stream *effektiv* aufzeichnet; einen Status, den Connect nicht lesen konnte, nennt es unbekannt, nie aus.
 - **Publish-URLs in der Zwischenablage.** RTSP, RTMP und SRT, gebaut aus den Listen-Adressen des Servers selbst.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Aufnahmen
 
@@ -111,6 +112,7 @@ Alle Paths, die MediaMTX kennt — als Raster mit 2 bis 4 Spalten.
 - **Path-Defaults und Overrides pro Path**, auf den Scopes, aus denen MediaMTX sie ausliefert. Speichern bei einem per Wildcard abgedeckten Stream schreibt einen sparsamen Eintrag, sodass unberührte Schlüssel weiter erben.
 - **Alle 15 `runOn*`-Hooks**, mit Warnung dort, wo Speichern den Path neu startet.
 - **Sparsame Schreibvorgänge** — nur die Schlüssel, die du geändert hast.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Betrieb
 

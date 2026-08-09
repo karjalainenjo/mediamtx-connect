@@ -127,8 +127,13 @@
         "copyPublishUrls": "Sao chép URL đẩy luồng",
         "shareEmbed": "Chia sẻ & nhúng…",
         "editPathConfig": "Chỉnh sửa cấu hình đường dẫn",
-        "editHooks": "Chỉnh sửa hook"
-      }
+        "editHooks": "Chỉnh sửa hook",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Ghi hình",
         "pathHooks": "Hooks đường dẫn",
-        "source": "Nguồn"
+        "source": "Nguồn",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Đầu ra nhật ký, thời gian chờ và giới hạn toàn cục.",
@@ -383,7 +389,8 @@
         "srt": "Đẩy và xem luồng qua SRT.",
         "recording": "Ghi luồng xuống đĩa.",
         "pathHooks": "Các lệnh MediaMTX chạy khi có sự kiện vòng đời của chính đường dẫn.",
-        "source": "Luồng của path này đến từ đâu."
+        "source": "Luồng của path này đến từ đâu.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Lưu một hook sẽ khởi động lại đường dẫn và ngắt kết nối nguồn phát — luồng sẽ dừng cho đến khi nguồn phát kết nối lại."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Khởi động lại lệnh nếu nó kết thúc.",
         "runOnUnread": "Lệnh chạy khi một máy khách ngừng đọc đường dẫn này.",
         "runOnRecordSegmentCreate": "Lệnh chạy khi một phân đoạn ghi được tạo.",
-        "runOnRecordSegmentComplete": "Lệnh chạy khi một phân đoạn ghi hoàn tất."
+        "runOnRecordSegmentComplete": "Lệnh chạy khi một phân đoạn ghi hoàn tất.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "Đã lưu cấu hình MediaMTX",

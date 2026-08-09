@@ -127,8 +127,13 @@
         "copyPublishUrls": "配信用 URL をコピー",
         "shareEmbed": "共有と埋め込み…",
         "editPathConfig": "パス設定を編集",
-        "editHooks": "フックを編集"
-      }
+        "editHooks": "フックを編集",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "録画",
         "pathHooks": "パスフック",
-        "source": "ソース"
+        "source": "ソース",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "ログ出力、タイムアウト、グローバル制限。",
@@ -383,7 +389,8 @@
         "srt": "SRT でストリームを配信・視聴します。",
         "recording": "ストリームをディスクに録画します。",
         "pathHooks": "パス自身のライフサイクルイベント時に MediaMTX が実行するコマンド。",
-        "source": "このパスのストリームがどこから来るか。"
+        "source": "このパスのストリームがどこから来るか。",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "フックを保存するとパスが再起動し、パブリッシャーの接続が切れます。再接続するまでストリームは停止します。"
@@ -494,7 +501,8 @@
         "runOnReadRestart": "コマンドが終了した場合に再起動します。",
         "runOnUnread": "クライアントがこのパスの視聴を停止したときに実行するコマンド。",
         "runOnRecordSegmentCreate": "録画セグメントが作成されたときに実行するコマンド。",
-        "runOnRecordSegmentComplete": "録画セグメントが完了したときに実行するコマンド。"
+        "runOnRecordSegmentComplete": "録画セグメントが完了したときに実行するコマンド。",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "MediaMTX 設定を保存しました",

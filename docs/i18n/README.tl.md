@@ -97,6 +97,7 @@ Bawat path na kilala ng MediaMTX, sa grid na 2 hanggang 4 na hanay.
 - **Live na telemetry.** Mga codec, bilang ng manonood, at oras na nakaonline, diretso mula sa listahan ng path.
 - **Tapat na katayuan ng recording.** Ipinapakita ng mga card kung *talagang* nagre-record ang isang stream; ang katayuang hindi nabasa ng Connect ay tinatawag na hindi tiyak, hindi kailanman naka-off.
 - **Mga publish URL sa clipboard.** RTSP, RTMP, at SRT, binuo mula sa sariling listen address ng server.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Mga recording
 
@@ -111,6 +112,7 @@ Bawat path na kilala ng MediaMTX, sa grid na 2 hanggang 4 na hanay.
 - **Path defaults at override kada path**, sa mismong saklaw kung saan ito inihahain ng MediaMTX. Ang pag-save ng stream na sakop ng wildcard ay sumusulat ng payak na entry, kaya patuloy na nagmamana ang mga key na hindi mo ginalaw.
 - **Lahat ng 15 `runOn*` hook**, may babala kung saan nagre-restart ng path ang pag-save.
 - **Payak na pagsulat** — ang mga key lang na binago mo.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Operasyon
 

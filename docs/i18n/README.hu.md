@@ -97,6 +97,7 @@ Minden path, amiről a MediaMTX tud, 2–4 oszlopos rácsban.
 - **Élő telemetria.** Kodekek, nézőszám és üzemidő, egyenesen a path-listából.
 - **Őszinte felvételi állapot.** A kártyák azt mutatják, hogy egy stream *ténylegesen* rögzít-e; amit a Connect nem tudott kiolvasni, azt ismeretlennek hívja, sosem kikapcsoltnak.
 - **Közzétételi URL-ek a vágólapra.** RTSP, RTMP és SRT, a szerver saját figyelőcímeiből építve.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Felvételek
 
@@ -111,6 +112,7 @@ Minden path, amiről a MediaMTX tud, 2–4 oszlopos rácsban.
 - **Path defaults és path-onkénti felülbírálások** azokon a hatókörökön, ahonnan a MediaMTX kiszolgálja őket. Egy helyettesítő karakterrel lefedett stream mentése ritka bejegyzést ír, így az érintetlen kulcsok tovább öröklődnek.
 - **Mind a 15 `runOn*` hook**, figyelmeztetéssel ott, ahol a mentés újraindítja a path-ot.
 - **Ritka írások** — csak a megváltoztatott kulcsok.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Üzemeltetés
 

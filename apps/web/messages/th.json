@@ -127,8 +127,13 @@
         "copyPublishUrls": "คัดลอก URL สำหรับเผยแพร่",
         "shareEmbed": "แชร์และฝัง…",
         "editPathConfig": "แก้ไขการตั้งค่าพาธ",
-        "editHooks": "แก้ไข hooks"
-      }
+        "editHooks": "แก้ไข hooks",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "การบันทึก",
         "pathHooks": "Hooks ของพาธ",
-        "source": "แหล่งที่มา"
+        "source": "แหล่งที่มา",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "เอาต์พุตล็อก ไทม์เอาต์ และขีดจำกัดส่วนกลาง",
@@ -383,7 +389,8 @@
         "srt": "เผยแพร่และรับชมสตรีมผ่าน SRT",
         "recording": "บันทึกสตรีมลงดิสก์",
         "pathHooks": "คำสั่งที่ MediaMTX รันเมื่อเกิดเหตุการณ์ในวงจรชีวิตของพาธนั้นเอง",
-        "source": "สตรีมของพาธนี้มาจากที่ใด"
+        "source": "สตรีมของพาธนี้มาจากที่ใด",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "การบันทึก hook จะรีสตาร์ทพาธและตัดการเชื่อมต่อของผู้เผยแพร่ — สตรีมจะหยุดจนกว่าผู้เผยแพร่จะเชื่อมต่อใหม่"
@@ -494,7 +501,8 @@
         "runOnReadRestart": "รีสตาร์ตคำสั่งหากคำสั่งจบการทำงาน",
         "runOnUnread": "คำสั่งที่รันเมื่อไคลเอนต์หยุดรับชมพาธนี้",
         "runOnRecordSegmentCreate": "คำสั่งที่รันเมื่อมีการสร้างเซกเมนต์การบันทึก",
-        "runOnRecordSegmentComplete": "คำสั่งที่รันเมื่อเซกเมนต์การบันทึกเสร็จสมบูรณ์"
+        "runOnRecordSegmentComplete": "คำสั่งที่รันเมื่อเซกเมนต์การบันทึกเสร็จสมบูรณ์",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "บันทึกการตั้งค่า MediaMTX แล้ว",

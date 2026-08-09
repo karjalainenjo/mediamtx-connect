@@ -97,6 +97,7 @@ Todas las rutas que MediaMTX conoce, en una rejilla de 2 a 4 columnas.
 - **Telemetría en vivo.** Códecs, espectadores y tiempo en línea, directos del listado de rutas.
 - **Estado de grabación honesto.** Las tarjetas muestran si una transmisión graba *de verdad*; un estado que Connect no pudo leer dice desconocido, nunca apagado.
 - **URLs de publicación al portapapeles.** RTSP, RTMP y SRT, construidas desde las direcciones de escucha del propio servidor.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Grabaciones
 
@@ -111,6 +112,7 @@ Todas las rutas que MediaMTX conoce, en una rejilla de 2 a 4 columnas.
 - **Valores por defecto y anulaciones por ruta**, en los ámbitos desde los que MediaMTX los sirve. Guardar una transmisión cubierta por un comodín escribe una entrada dispersa, así que las claves intactas siguen heredando.
 - **Los 15 hooks `runOn*`**, con aviso allí donde guardar reinicia la ruta.
 - **Escrituras dispersas** — solo las claves que cambiaste.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Operación
 

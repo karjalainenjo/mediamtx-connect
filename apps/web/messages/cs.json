@@ -127,8 +127,13 @@
         "copyPublishUrls": "Kopírovat publikační URL",
         "shareEmbed": "Sdílet a vložit…",
         "editPathConfig": "Upravit konfiguraci cesty",
-        "editHooks": "Upravit hooky"
-      }
+        "editHooks": "Upravit hooky",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Nahrávání",
         "pathHooks": "Hooky cesty",
-        "source": "Zdroj"
+        "source": "Zdroj",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Výstup logů, časové limity a globální limity.",
@@ -383,7 +389,8 @@
         "srt": "Publikujte a přijímejte streamy přes SRT.",
         "recording": "Nahrávat streamy na disk.",
         "pathHooks": "Příkazy, které MediaMTX spouští při událostech životního cyklu samotné cesty.",
-        "source": "Odkud pochází stream této cesty."
+        "source": "Odkud pochází stream této cesty.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Uložení hooku restartuje cestu a odpojí její vysílač — stream vypadne, dokud se vysílač znovu nepřipojí."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Restartovat příkaz, pokud skončí.",
         "runOnUnread": "Příkaz spuštěný, když klient přestane číst tuto cestu.",
         "runOnRecordSegmentCreate": "Příkaz spuštěný při vytvoření segmentu nahrávky.",
-        "runOnRecordSegmentComplete": "Příkaz spuštěný při dokončení segmentu nahrávky."
+        "runOnRecordSegmentComplete": "Příkaz spuštěný při dokončení segmentu nahrávky.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "Konfigurace MediaMTX uložena",

@@ -1,5 +1,5 @@
-import type { RecordState } from '@connect/contract'
-import type { MediaMtxPath } from './mediamtx'
+import type { ForwardState, RecordState } from '@connect/contract'
+import type { MediaMtxForwardDest, MediaMtxPath } from './mediamtx'
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
@@ -34,6 +34,39 @@ async function recordStateFor(api: ReturnType<typeof mediaMtxApi>, confName: str
   catch (error) {
     logger.error({ err: error, confName }, 'Failed to read record state for config entry')
     return 'unknown'
+  }
+}
+
+// Rolls up one path's destinations into a single state: `error` wins over
+// `forwarding` wins over `idle`, so one stuck destination reads as trouble
+// even while a sibling destination is fine. Pure so it's covered without a
+// MediaMTX round trip.
+export function aggregateForwardState(destinations: MediaMtxForwardDest[]): ForwardState {
+  if (destinations.length === 0)
+    return 'off'
+  if (destinations.some(d => d.state === 'error'))
+    return 'error'
+  if (destinations.some(d => d.state === 'forwarding'))
+    return 'forwarding'
+  return 'idle'
+}
+
+// Live forward status for one runtime path, read in its own failure domain —
+// same reasoning as recordStateFor, but keyed by path name rather than
+// confName: forward workers belong to the running path, not to a config
+// entry (unlike record, MediaMTX doesn't share this across a wildcard's paths).
+async function forwardStateFor(
+  api: ReturnType<typeof mediaMtxApi>,
+  name: string,
+): Promise<{ state: ForwardState, count: number }> {
+  try {
+    const list = await api.pathsForwardList(name)
+    const destinations = list.items ?? []
+    return { state: aggregateForwardState(destinations), count: destinations.length }
+  }
+  catch (error) {
+    logger.error({ err: error, name }, 'Failed to read forward state for path')
+    return { state: 'unknown', count: 0 }
   }
 }
 
@@ -86,19 +119,30 @@ export const router = os.router({
       const states = await Promise.all(confNames.map(name => recordStateFor(api, name)))
       const recordByConfName = new Map(confNames.map((name, i) => [name, states[i]]))
 
+      // Unlike record state, forward status belongs to the running path itself,
+      // not to a shared config entry — read per card, not per distinct confName.
+      const pathNames = live.items.map(p => p.name ?? '')
+      const forwards = await Promise.all(pathNames.map(name => forwardStateFor(api, name)))
+      const forwardByName = new Map(pathNames.map((name, i) => [name, forwards[i]]))
+
       return {
         status: 'connected' as const,
-        streams: live.items.map(p => ({
-          name: p.name ?? '',
-          readyTime: p.readyTime ?? null,
-          recordState: recordByConfName.get(p.confName ?? '') ?? 'unknown',
-          codecs: p.tracks ?? [],
-          viewers: p.readers?.length ?? 0,
-          // Our own filesystem, not MediaMTX's: read out here so a disk fault
-          // throws as a disk fault rather than reporting a healthy server as
-          // unreachable.
-          snapshotMtime: latestScreenshotMtimeFor(config, p.name ?? ''),
-        })),
+        streams: live.items.map((p) => {
+          const forward = forwardByName.get(p.name ?? '') ?? { state: 'unknown' as const, count: 0 }
+          return {
+            name: p.name ?? '',
+            readyTime: p.readyTime ?? null,
+            recordState: recordByConfName.get(p.confName ?? '') ?? 'unknown',
+            forwardState: forward.state,
+            forwardCount: forward.count,
+            codecs: p.tracks ?? [],
+            viewers: p.readers?.length ?? 0,
+            // Our own filesystem, not MediaMTX's: read out here so a disk fault
+            // throws as a disk fault rather than reporting a healthy server as
+            // unreachable.
+            snapshotMtime: latestScreenshotMtimeFor(config, p.name ?? ''),
+          }
+        }),
         hlsAddress: live.hlsAddress,
         remoteMediaMtxUrl: config.remoteMediaMtxUrl,
       }

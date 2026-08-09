@@ -127,8 +127,13 @@
         "copyPublishUrls": "Kopyahin ang mga publish URL",
         "shareEmbed": "Ibahagi at i-embed…",
         "editPathConfig": "I-edit ang path config",
-        "editHooks": "I-edit ang mga hook"
-      }
+        "editHooks": "I-edit ang mga hook",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Pag-record",
         "pathHooks": "Hooks ng path",
-        "source": "Pinagmulan"
+        "source": "Pinagmulan",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Log output, mga timeout, at mga global na limitasyon.",
@@ -383,7 +389,8 @@
         "srt": "Mag-publish at magbasa ng mga stream sa pamamagitan ng SRT.",
         "recording": "I-record ang mga stream sa disk.",
         "pathHooks": "Mga command na pinapatakbo ng MediaMTX sa mga lifecycle event ng mismong path.",
-        "source": "Kung saan nanggagaling ang stream ng path na ito."
+        "source": "Kung saan nanggagaling ang stream ng path na ito.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Ang pag-save ng hook ay nagre-restart sa path at nagdidiskonekta sa publisher nito — mawawala ang stream hanggang muling kumonekta ang publisher."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "I-restart ang command kapag nag-exit ito.",
         "runOnUnread": "Command na patatakbuhin kapag may client na huminto sa pagbabasa ng path na ito.",
         "runOnRecordSegmentCreate": "Command na patatakbuhin kapag nagawa ang isang segment ng recording.",
-        "runOnRecordSegmentComplete": "Command na patatakbuhin kapag kumpleto na ang isang segment ng recording."
+        "runOnRecordSegmentComplete": "Command na patatakbuhin kapag kumpleto na ang isang segment ng recording.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "Na-save ang MediaMTX config",

@@ -97,6 +97,7 @@ Kaikki path-polut, jotka MediaMTX tuntee, 2–4 sarakkeen ruudukossa.
 - **Live-telemetria.** Koodekit, katsojamäärä ja käyntiaika suoraan path-listasta.
 - **Rehellinen tallennustila.** Kortit näyttävät, tallentaako striimi *tosiasiassa*; tila jota Connect ei saanut luettua on tuntematon, ei koskaan pois.
 - **Julkaisuosoitteet leikepöydälle.** RTSP, RTMP ja SRT rakennetaan palvelimen omista kuunteluosoitteista.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Tallenteet
 
@@ -111,6 +112,7 @@ Kaikki path-polut, jotka MediaMTX tuntee, 2–4 sarakkeen ruudukossa.
 - **Path defaults ja polkukohtaiset ohitukset** niissä laajuuksissa, joista MediaMTX ne tarjoaa. Jokerimerkin kattaman striimin tallentaminen kirjoittaa harvan merkinnän, joten koskemattomat avaimet periytyvät edelleen.
 - **Kaikki 15 `runOn*`-koukkua**, varoituksin siellä missä tallennus käynnistää polun uudelleen.
 - **Harvat kirjoitukset** — vain muuttamasi avaimet.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Ylläpito
 

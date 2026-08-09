@@ -127,8 +127,13 @@
         "copyPublishUrls": "Copy publish URLs",
         "shareEmbed": "Share & embed…",
         "editPathConfig": "Edit path config",
-        "editHooks": "Edit hooks"
-      }
+        "editHooks": "Edit hooks",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Recording",
         "pathHooks": "Path Hooks",
-        "source": "Source"
+        "source": "Source",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Log output, timeouts and global limits.",
@@ -383,7 +389,8 @@
         "srt": "Publish and read streams over SRT.",
         "recording": "Record streams to disk.",
         "pathHooks": "Commands MediaMTX runs on a path's own lifecycle events.",
-        "source": "Where this path's stream comes from."
+        "source": "Where this path's stream comes from.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Saving a hook restarts the path and disconnects its publisher — the stream drops until it reconnects."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Restart the command if it exits.",
         "runOnUnread": "Command to run when a client stops reading this path.",
         "runOnRecordSegmentCreate": "Command to run when a recording segment is created.",
-        "runOnRecordSegmentComplete": "Command to run when a recording segment is complete."
+        "runOnRecordSegmentComplete": "Command to run when a recording segment is complete.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "MediaMTX config saved",

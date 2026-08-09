@@ -97,6 +97,7 @@ docker compose up -d
 - **Живая телеметрия.** Кодеки, число зрителей и время в эфире — прямо из списка path.
 - **Честное состояние записи.** Карточки показывают, идёт ли запись *фактически*; состояние, которое Connect не смог прочитать, отмечено как неизвестное, а не как выключенное.
 - **Ссылки для публикации в буфер обмена.** RTSP, RTMP и SRT, построенные из собственных listen-адресов сервера.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Записи
 
@@ -111,6 +112,7 @@ docker compose up -d
 - **Path defaults и переопределения для отдельных path** — в тех областях, откуда MediaMTX их отдаёт. Сохранение потока, покрытого шаблоном, пишет разреженную запись, поэтому нетронутые ключи продолжают наследоваться.
 - **Все 15 хуков `runOn*`**, с предупреждением там, где сохранение перезапускает path.
 - **Разреженная запись** — только изменённые ключи.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Эксплуатация
 

@@ -127,8 +127,13 @@
         "copyPublishUrls": "Kopioi julkaisu-URL:t",
         "shareEmbed": "Jaa ja upota…",
         "editPathConfig": "Muokkaa polun asetuksia",
-        "editHooks": "Muokkaa hookeja"
-      }
+        "editHooks": "Muokkaa hookeja",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Tallennus",
         "pathHooks": "Polun hookit",
-        "source": "Lähde"
+        "source": "Lähde",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Lokitulostus, aikakatkaisut ja yleiset rajat.",
@@ -383,7 +389,8 @@
         "srt": "Julkaise ja vastaanota striimejä SRT:llä.",
         "recording": "Tallenna striimit levylle.",
         "pathHooks": "Komennot, jotka MediaMTX suorittaa polun omissa elinkaaritapahtumissa.",
-        "source": "Mistä tämän polun striimi tulee."
+        "source": "Mistä tämän polun striimi tulee.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Hookin tallentaminen käynnistää polun uudelleen ja katkaisee sen julkaisijan yhteyden — striimi katkeaa, kunnes julkaisija yhdistää uudelleen."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Käynnistä komento uudelleen, jos se päättyy.",
         "runOnUnread": "Komento, joka suoritetaan, kun asiakas lopettaa tämän polun lukemisen.",
         "runOnRecordSegmentCreate": "Komento, joka suoritetaan, kun tallennussegmentti luodaan.",
-        "runOnRecordSegmentComplete": "Komento, joka suoritetaan, kun tallennussegmentti on valmis."
+        "runOnRecordSegmentComplete": "Komento, joka suoritetaan, kun tallennussegmentti on valmis.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "MediaMTX-asetukset tallennettu",

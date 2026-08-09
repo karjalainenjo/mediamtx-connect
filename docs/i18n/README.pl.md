@@ -97,6 +97,7 @@ Wszystkie path, które zna MediaMTX, w siatce 2–4 kolumn.
 - **Telemetria na żywo.** Kodeki, liczba widzów i czas online, prosto z listy path.
 - **Uczciwy stan nagrywania.** Karty pokazują, czy strumień nagrywa *faktycznie*; stanu, którego Connect nie odczytał, nie nazywa wyłączonym, tylko nieznanym.
 - **Adresy publikacji do schowka.** RTSP, RTMP i SRT, budowane z adresów nasłuchu samego serwera.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Nagrania
 
@@ -111,6 +112,7 @@ Wszystkie path, które zna MediaMTX, w siatce 2–4 kolumn.
 - **Path defaults i nadpisania per path**, w zakresach, z których MediaMTX je serwuje. Zapis strumienia objętego wildcardem tworzy rzadki wpis, więc nietknięte klucze dalej dziedziczą.
 - **Wszystkie 15 hooków `runOn*`**, z ostrzeżeniem tam, gdzie zapis restartuje path.
 - **Rzadkie zapisy** — tylko zmienione klucze.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Utrzymanie
 

@@ -127,8 +127,13 @@
         "copyPublishUrls": "Kopier publiserings-URL-er",
         "shareEmbed": "Del & bygg inn…",
         "editPathConfig": "Rediger banekonfigurasjon",
-        "editHooks": "Rediger hooks"
-      }
+        "editHooks": "Rediger hooks",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Opptak",
         "pathHooks": "Sti-hooks",
-        "source": "Kilde"
+        "source": "Kilde",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Loggutdata, tidsavbrudd og globale grenser.",
@@ -383,7 +389,8 @@
         "srt": "Publiser og les strømmer over SRT.",
         "recording": "Ta opp strømmer til disk.",
         "pathHooks": "Kommandoer MediaMTX kjører ved stiens egne livssyklushendelser.",
-        "source": "Hvor strømmen til denne stien kommer fra."
+        "source": "Hvor strømmen til denne stien kommer fra.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Å lagre en hook starter stien på nytt og kobler fra utgiveren — strømmen faller ut til utgiveren kobler til igjen."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Start kommandoen på nytt hvis den avsluttes.",
         "runOnUnread": "Kommando som kjøres når en klient slutter å lese denne stien.",
         "runOnRecordSegmentCreate": "Kommando som kjøres når et opptakssegment opprettes.",
-        "runOnRecordSegmentComplete": "Kommando som kjøres når et opptakssegment er fullført."
+        "runOnRecordSegmentComplete": "Kommando som kjøres når et opptakssegment er fullført.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "MediaMTX-konfigurasjonen er lagret",

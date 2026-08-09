@@ -97,6 +97,7 @@ MediaMTX যত path চেনে তার সবগুলো, ২ থেকে
 - **সরাসরি টেলিমেট্রি।** কোডেক, দর্শকসংখ্যা আর অনলাইন থাকার সময় — সোজা path তালিকা থেকে।
 - **সৎ রেকর্ডিং অবস্থা।** কার্ড দেখায় স্ট্রিমটা *সত্যিই* রেকর্ড করছে কি না; Connect যে অবস্থা পড়তে পারেনি সেটাকে বলে অজানা, বন্ধ কখনো নয়।
 - **পাবলিশ URL সোজা ক্লিপবোর্ডে।** RTSP, RTMP আর SRT, সার্ভারের নিজের লিসন ঠিকানা থেকে তৈরি।
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### রেকর্ডিং
 
@@ -111,6 +112,7 @@ MediaMTX যত path চেনে তার সবগুলো, ২ থেকে
 - **path defaults আর প্রতি path-এর নিজস্ব ওভাররাইড**, সেই পরিসরে যেখান থেকে MediaMTX সেগুলো পরিবেশন করে। ওয়াইল্ডকার্ডে ঢাকা স্ট্রিম সেভ করলে একটা হালকা এন্ট্রি লেখা হয়, তাই না-ছোঁয়া কি-গুলো উত্তরাধিকার পেতেই থাকে।
 - **সবকটা ১৫টা `runOn*` হুক**, আর যেখানে সেভ করলে path আবার চালু হয় সেখানে সতর্কবার্তা।
 - **হালকা লেখা** — কেবল যেসব কি আপনি বদলেছেন।
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### পরিচালনা
 

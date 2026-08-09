@@ -127,8 +127,13 @@
         "copyPublishUrls": "Yayın URL'lerini kopyala",
         "shareEmbed": "Paylaş ve göm…",
         "editPathConfig": "Yol yapılandırmasını düzenle",
-        "editHooks": "Hook'ları düzenle"
-      }
+        "editHooks": "Hook'ları düzenle",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Kayıt",
         "pathHooks": "Yol Hook’ları",
-        "source": "Kaynak"
+        "source": "Kaynak",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Günlük çıktısı, zaman aşımları ve genel sınırlar.",
@@ -383,7 +389,8 @@
         "srt": "SRT üzerinden akış yayınlayın ve okuyun.",
         "recording": "Akışları diske kaydeder.",
         "pathHooks": "MediaMTX’in yolun kendi yaşam döngüsü olaylarında çalıştırdığı komutlar.",
-        "source": "Bu yolun akışının nereden geldiği."
+        "source": "Bu yolun akışının nereden geldiği.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Bir hook’u kaydetmek yolu yeniden başlatır ve yayıncısının bağlantısını keser — yayıncı yeniden bağlanana kadar akış kesilir."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Komut sonlanırsa yeniden başlatır.",
         "runOnUnread": "Bir istemci bu yolu okumayı bıraktığında çalıştırılacak komut.",
         "runOnRecordSegmentCreate": "Bir kayıt parçası oluşturulduğunda çalıştırılacak komut.",
-        "runOnRecordSegmentComplete": "Bir kayıt parçası tamamlandığında çalıştırılacak komut."
+        "runOnRecordSegmentComplete": "Bir kayıt parçası tamamlandığında çalıştırılacak komut.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "MediaMTX yapılandırması kaydedildi",

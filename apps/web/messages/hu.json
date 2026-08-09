@@ -127,8 +127,13 @@
         "copyPublishUrls": "Közzétételi URL-ek másolása",
         "shareEmbed": "Megosztás és beágyazás…",
         "editPathConfig": "Útvonal-konfiguráció szerkesztése",
-        "editHooks": "Hookok szerkesztése"
-      }
+        "editHooks": "Hookok szerkesztése",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Felvétel",
         "pathHooks": "Útvonal hookok",
-        "source": "Forrás"
+        "source": "Forrás",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Naplókimenet, időkorlátok és globális korlátok.",
@@ -383,7 +389,8 @@
         "srt": "Folyamok közzététele és fogadása SRT-n keresztül.",
         "recording": "Streamek rögzítése lemezre.",
         "pathHooks": "Parancsok, amelyeket a MediaMTX az útvonal saját életciklus-eseményeinél futtat.",
-        "source": "Honnan érkezik ennek az útvonalnak a streamje."
+        "source": "Honnan érkezik ennek az útvonalnak a streamje.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Egy hook mentése újraindítja az útvonalat és bontja a közzétevő kapcsolatát — a stream megszakad, amíg a közzétevő újra nem csatlakozik."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "A parancs újraindítása, ha kilép.",
         "runOnUnread": "Akkor futtatandó parancs, amikor egy kliens abbahagyja ennek az útvonalnak az olvasását.",
         "runOnRecordSegmentCreate": "Felvételi szegmens létrehozásakor futtatandó parancs.",
-        "runOnRecordSegmentComplete": "Felvételi szegmens befejeződésekor futtatandó parancs."
+        "runOnRecordSegmentComplete": "Felvételi szegmens befejeződésekor futtatandó parancs.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "MediaMTX konfiguráció mentve",

@@ -97,6 +97,7 @@ Todos os path que o MediaMTX conhece, numa grelha de 2 a 4 colunas.
 - **Telemetria ao vivo.** Codecs, espectadores e tempo online, retirados da lista de path.
 - **Estado de gravação honesto.** Os cartões mostram se uma transmissão está *efetivamente* a gravar; um estado que o Connect não conseguiu ler diz desconhecido, nunca desligado.
 - **URLs de publicação na área de transferência.** RTSP, RTMP e SRT, construídos a partir dos endereços de escuta do próprio servidor.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Gravações
 
@@ -111,6 +112,7 @@ Todos os path que o MediaMTX conhece, numa grelha de 2 a 4 colunas.
 - **Path defaults e overrides por path**, nos âmbitos de onde o MediaMTX os serve. Guardar uma transmissão coberta por wildcard escreve uma entrada esparsa, por isso as chaves intactas continuam a herdar.
 - **Os 15 hooks `runOn*`**, com aviso onde guardar reinicia o path.
 - **Escritas esparsas** — apenas as chaves que alterou.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Operação
 

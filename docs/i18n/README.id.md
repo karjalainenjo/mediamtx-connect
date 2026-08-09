@@ -97,6 +97,7 @@ Setiap path yang dikenal MediaMTX, dalam kisi 2 sampai 4 kolom.
 - **Telemetri langsung.** Kodek, jumlah penonton, dan lama tayang, langsung dari daftar path.
 - **Status perekaman yang jujur.** Kartu menunjukkan apakah sebuah stream *benar-benar* merekam; status yang gagal dibaca Connect disebut tidak diketahui, bukan mati.
 - **URL publikasi ke papan klip.** RTSP, RTMP, dan SRT, dibangun dari alamat listen milik server sendiri.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Rekaman
 
@@ -111,6 +112,7 @@ Setiap path yang dikenal MediaMTX, dalam kisi 2 sampai 4 kolom.
 - **Path defaults dan override per path**, pada cakupan tempat MediaMTX menyajikannya. Menyimpan stream yang tercakup wildcard menulis entri renggang, sehingga kunci yang tak disentuh tetap mewarisi.
 - **Ke-15 hook `runOn*`**, dengan peringatan di tempat penyimpanan memicu restart path.
 - **Penulisan renggang** — hanya kunci yang Anda ubah.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Operasional
 

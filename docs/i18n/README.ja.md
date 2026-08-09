@@ -97,6 +97,7 @@ MediaMTX が把握しているすべての path を、2〜4列のグリッドで
 - **ライブのテレメトリ。** コーデック、視聴者数、稼働時間を path 一覧からそのまま表示。
 - **正直な録画状態。** カードはそのストリームが*実際に*録画中かを示します。Connect が読めなかった状態はオフではなく不明と表示します。
 - **配信 URL をクリップボードへ。** RTSP・RTMP・SRT を、サーバー自身のリッスンアドレスから組み立てます。
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### 録画
 
@@ -111,6 +112,7 @@ MediaMTX が把握しているすべての path を、2〜4列のグリッドで
 - **path デフォルトと path ごとのオーバーライド**を、MediaMTX が提供しているスコープで。ワイルドカード配下のストリームを保存すると疎なエントリが書かれ、触っていないキーは継承のままです。
 - **15個の `runOn*` フックすべて。** 保存すると path が再起動する箇所には警告が出ます。
 - **疎な書き込み** — 変更したキーだけ。
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### 運用
 

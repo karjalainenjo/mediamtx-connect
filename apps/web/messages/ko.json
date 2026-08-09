@@ -127,8 +127,13 @@
         "copyPublishUrls": "게시 URL 복사",
         "shareEmbed": "공유 및 임베드…",
         "editPathConfig": "경로 설정 편집",
-        "editHooks": "훅 편집"
-      }
+        "editHooks": "훅 편집",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "녹화",
         "pathHooks": "경로 훅",
-        "source": "소스"
+        "source": "소스",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "로그 출력, 타임아웃 및 전역 제한.",
@@ -383,7 +389,8 @@
         "srt": "SRT로 스트림을 게시하고 시청합니다.",
         "recording": "스트림을 디스크에 녹화합니다.",
         "pathHooks": "경로 자체의 수명 주기 이벤트 시 MediaMTX가 실행하는 명령.",
-        "source": "이 경로의 스트림이 어디에서 오는지."
+        "source": "이 경로의 스트림이 어디에서 오는지.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "훅을 저장하면 경로가 다시 시작되고 게시자의 연결이 끊깁니다. 게시자가 다시 연결될 때까지 스트림이 중단됩니다."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "명령이 종료되면 다시 실행합니다.",
         "runOnUnread": "클라이언트가 이 경로의 시청을 중지할 때 실행할 명령.",
         "runOnRecordSegmentCreate": "녹화 세그먼트가 생성될 때 실행할 명령.",
-        "runOnRecordSegmentComplete": "녹화 세그먼트가 완료될 때 실행할 명령."
+        "runOnRecordSegmentComplete": "녹화 세그먼트가 완료될 때 실행할 명령.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "MediaMTX 설정이 저장되었습니다",

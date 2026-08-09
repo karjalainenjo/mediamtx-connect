@@ -127,8 +127,13 @@
         "copyPublishUrls": "複製發布 URL",
         "shareEmbed": "分享與嵌入…",
         "editPathConfig": "編輯路徑設定",
-        "editHooks": "編輯掛鉤"
-      }
+        "editHooks": "編輯掛鉤",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "錄影",
         "pathHooks": "路徑掛鉤",
-        "source": "來源"
+        "source": "來源",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "記錄輸出、逾時與全域限制。",
@@ -383,7 +389,8 @@
         "srt": "透過 SRT 發布與觀看串流。",
         "recording": "將串流錄製到磁碟。",
         "pathHooks": "MediaMTX 在路徑自身生命週期事件時執行的命令。",
-        "source": "這個路徑的串流來自哪裡。"
+        "source": "這個路徑的串流來自哪裡。",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "儲存掛鉤會重新啟動路徑並中斷其發布者的連線：在發布者重新連線之前，串流會中斷。"
@@ -494,7 +501,8 @@
         "runOnReadRestart": "命令結束時重新啟動。",
         "runOnUnread": "用戶端停止讀取此路徑時執行的命令。",
         "runOnRecordSegmentCreate": "建立錄影分段時執行的命令。",
-        "runOnRecordSegmentComplete": "錄影分段完成時執行的命令。"
+        "runOnRecordSegmentComplete": "錄影分段完成時執行的命令。",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "已儲存 MediaMTX 設定",

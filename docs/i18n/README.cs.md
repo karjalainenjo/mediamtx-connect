@@ -97,6 +97,7 @@ Všechny path, které MediaMTX zná, v mřížce o 2 až 4 sloupcích.
 - **Živá telemetrie.** Kodeky, počet diváků a doba běhu, rovnou ze seznamu path.
 - **Poctivý stav nahrávání.** Karty ukazují, jestli stream *skutečně* nahrává; stav, který Connect nepřečetl, je neznámý, nikdy vypnutý.
 - **Publikační adresy do schránky.** RTSP, RTMP a SRT, složené z vlastních naslouchacích adres serveru.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Nahrávky
 
@@ -111,6 +112,7 @@ Všechny path, které MediaMTX zná, v mřížce o 2 až 4 sloupcích.
 - **Path defaults a overridy pro jednotlivé path**, v rozsazích, ze kterých je MediaMTX obsluhuje. Uložení streamu krytého zástupným znakem zapíše řídký záznam, takže nedotčené klíče dál dědí.
 - **Všech 15 hooků `runOn*`**, s varováním tam, kde uložení restartuje path.
 - **Řídké zápisy** — jen klíče, které jste změnili.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Provoz
 
