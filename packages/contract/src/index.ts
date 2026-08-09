@@ -125,6 +125,12 @@ export const PathDefaultsSchema = z.object({
   runOnUnread: z.string().optional(),
   runOnRecordSegmentCreate: z.string().optional(),
   runOnRecordSegmentComplete: z.string().optional(),
+
+  // Push this stream's own copy out to another RTSP/RTMP/SRT server —
+  // MediaMTX's `forward`. On the wire each entry is `{dest: string}`; api
+  // translates to/from this flat list so it fits the same list-field UI as
+  // logDestinations/protocols/etc. (apps/api/src/mediamtx.ts).
+  forward: z.array(z.string()).optional(),
 })
 
 export type PathDefaults = z.infer<typeof PathDefaultsSchema>
@@ -263,10 +269,25 @@ export const RecordStateSchema = z.enum(['on', 'off', 'unknown'])
 
 export type RecordState = z.infer<typeof RecordStateSchema>
 
+// A runtime path's own forward destinations, read off `/v3/paths/forward/list`
+// — unlike record state this is not config, it is what MediaMTX is actually
+// doing right now, so it has no "materialize on write" story and no inherited/
+// overridden distinction. `off` means the path has none configured; `unknown`
+// means the read itself failed. Aggregated across every destination when a
+// path forwards to more than one place: one stuck destination should read as
+// trouble even while the others are fine.
+export const ForwardStateSchema = z.enum(['forwarding', 'idle', 'error', 'off', 'unknown'])
+
+export type ForwardState = z.infer<typeof ForwardStateSchema>
+
 export const StreamSchema = z.object({
   name: z.string(),
   readyTime: z.string().nullable(),
   recordState: RecordStateSchema,
+  forwardState: ForwardStateSchema,
+  // How many destinations `forwardState` was aggregated over. 0 whenever
+  // forwardState is `off` or `unknown`.
+  forwardCount: z.number().int(),
   // MediaMTX's per-track codec names, straight off the path list.
   codecs: z.array(z.string()),
   // MediaMTX counts a reader per consumer of the path, whatever protocol it

@@ -97,6 +97,7 @@ Tous les path connus de MediaMTX, en grille de 2 à 4 colonnes.
 - **Télémétrie en direct.** Codecs, spectateurs et durée en ligne, issus de la liste des path.
 - **Un état d'enregistrement honnête.** Les cartes indiquent si un flux enregistre *effectivement* ; un état que Connect n'a pas pu lire s'affiche comme inconnu, jamais comme désactivé.
 - **URL de publication dans le presse-papiers.** RTSP, RTMP et SRT, construites à partir des adresses d'écoute du serveur lui-même.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Enregistrements
 
@@ -111,6 +112,7 @@ Tous les path connus de MediaMTX, en grille de 2 à 4 colonnes.
 - **Path defaults et overrides par path**, sur les portées d'où MediaMTX les sert. Enregistrer un flux couvert par un joker écrit une entrée creuse : les clés non touchées continuent d'hériter.
 - **Les 15 hooks `runOn*`**, avec un avertissement là où enregistrer redémarre le path.
 - **Écritures creuses** — seulement les clés modifiées.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Exploitation
 

@@ -41,6 +41,7 @@ async function openMenu(recordState: RecordState = 'off', publishTargets: Publis
       publishTargets={publishTargets}
       playbackMode="auto"
       recordState={recordState}
+      forwardState="off"
     />,
   )
   await view.user.click(screen.getByRole('button', { name: 'Stream actions' }))

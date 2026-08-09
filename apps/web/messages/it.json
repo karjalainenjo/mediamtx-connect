@@ -127,8 +127,13 @@
         "copyPublishUrls": "Copia gli URL di pubblicazione",
         "shareEmbed": "Condividi e incorpora…",
         "editPathConfig": "Modifica la config del path",
-        "editHooks": "Modifica gli hooks"
-      }
+        "editHooks": "Modifica gli hooks",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Registrazione",
         "pathHooks": "Hooks del percorso",
-        "source": "Sorgente"
+        "source": "Sorgente",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Output dei log, timeout e limiti globali.",
@@ -383,7 +389,8 @@
         "srt": "Pubblica e leggi flussi via SRT.",
         "recording": "Registra i flussi su disco.",
         "pathHooks": "Comandi che MediaMTX esegue sugli eventi del ciclo di vita di un percorso.",
-        "source": "Da dove arriva lo stream di questo percorso."
+        "source": "Da dove arriva lo stream di questo percorso.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Salvare un hook riavvia il percorso e disconnette il suo publisher: il flusso si interrompe finché non si riconnette."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Riavvia il comando se termina.",
         "runOnUnread": "Comando da eseguire quando un client smette di leggere questo percorso.",
         "runOnRecordSegmentCreate": "Comando da eseguire quando viene creato un segmento di registrazione.",
-        "runOnRecordSegmentComplete": "Comando da eseguire quando un segmento di registrazione è completo."
+        "runOnRecordSegmentComplete": "Comando da eseguire quando un segmento di registrazione è completo.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "Config MediaMTX salvata",

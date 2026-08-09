@@ -97,6 +97,7 @@ Hver path MediaMTX kjenner til, i et rutenett på 2 til 4 kolonner.
 - **Direkte telemetri.** Kodeker, antall seere og oppetid, rett fra path-lista.
 - **Ærlig opptaksstatus.** Kortene viser om en strøm *faktisk* tar opp; en status Connect ikke kunne lese heter ukjent, aldri av.
 - **Publiserings-URL-er til utklippstavlen.** RTSP, RTMP og SRT, bygget fra serverens egne lytteadresser.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Opptak
 
@@ -111,6 +112,7 @@ Hver path MediaMTX kjenner til, i et rutenett på 2 til 4 kolonner.
 - **Path defaults og overstyringer per path**, på de scopene MediaMTX serverer dem fra. Å lagre en strøm dekket av et jokertegn skriver en tynn oppføring, så urørte nøkler fortsetter å arve.
 - **Alle 15 `runOn*`-hookene**, med en advarsel der lagring starter path-en på nytt.
 - **Tynne skriveoperasjoner** — bare nøklene du endret.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Drift
 

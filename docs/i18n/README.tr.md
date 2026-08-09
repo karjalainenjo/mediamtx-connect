@@ -97,6 +97,7 @@ MediaMTX'in bildiği tüm path'ler, 2–4 sütunluk bir ızgarada.
 - **Canlı telemetri.** Kodekler, izleyici sayısı ve çalışma süresi, doğrudan path listesinden.
 - **Dürüst kayıt durumu.** Kartlar bir yayının *fiilen* kayıtta olup olmadığını gösterir; Connect'in okuyamadığı bir durum kapalı değil, bilinmiyor olarak görünür.
 - **Yayınlama URL'leri panoya.** RTSP, RTMP ve SRT, sunucunun kendi dinleme adreslerinden üretilir.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Kayıtlar
 
@@ -111,6 +112,7 @@ MediaMTX'in bildiği tüm path'ler, 2–4 sütunluk bir ızgarada.
 - **Path varsayılanları ve path başına geçersiz kılmalar**, MediaMTX'in bunları sunduğu kapsamlarda. Joker karakterle kapsanan bir yayını kaydetmek seyrek bir girdi yazar; dokunmadığınız anahtarlar devralmayı sürdürür.
 - **15 `runOn*` kancasının tamamı**, kaydetmenin path'i yeniden başlattığı yerlerde uyarıyla.
 - **Seyrek yazma** — yalnızca değiştirdiğiniz anahtarlar.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### İşletim
 

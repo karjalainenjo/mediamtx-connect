@@ -127,8 +127,13 @@
         "copyPublishUrls": "Скопіювати URL публікації",
         "shareEmbed": "Поділитися та вбудувати…",
         "editPathConfig": "Змінити конфігурацію шляху",
-        "editHooks": "Змінити хуки"
-      }
+        "editHooks": "Змінити хуки",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Запис",
         "pathHooks": "Хуки шляху",
-        "source": "Джерело"
+        "source": "Джерело",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Вивід журналів, тайм-аути та глобальні обмеження.",
@@ -383,7 +389,8 @@
         "srt": "Публікація та читання трансляцій через SRT.",
         "recording": "Записувати потоки на диск.",
         "pathHooks": "Команди, які MediaMTX виконує під час власних подій життєвого циклу шляху.",
-        "source": "Звідки надходить потік цього шляху."
+        "source": "Звідки надходить потік цього шляху.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Збереження хука перезапускає шлях і від’єднує його джерело публікації — потік зникне, доки джерело не під’єднається знову."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Перезапускати команду, якщо вона завершилася.",
         "runOnUnread": "Команда, що виконується, коли клієнт припиняє читати цей шлях.",
         "runOnRecordSegmentCreate": "Команда, що виконується при створенні сегмента запису.",
-        "runOnRecordSegmentComplete": "Команда, що виконується при завершенні сегмента запису."
+        "runOnRecordSegmentComplete": "Команда, що виконується при завершенні сегмента запису.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "Конфігурацію MediaMTX збережено",

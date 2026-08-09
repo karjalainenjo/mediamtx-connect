@@ -15,6 +15,7 @@ const BASE: StreamCardProps = {
   publishTargets: [],
   playbackMode: 'auto',
   recordState: 'off',
+  forwardState: 'off',
 }
 
 async function renderCard(props: Partial<StreamCardProps> = {}, path = '/') {
@@ -130,6 +131,43 @@ describe('record state', () => {
     await renderCard({ recordState: 'unknown' })
 
     expect(screen.getByText(/REC\?$/)).toBeInTheDocument()
+  })
+})
+
+describe('forward state', () => {
+  it('badges a forwarding stream', async () => {
+    await renderCard({ forwardState: 'forwarding' })
+
+    expect(screen.getByText(/● FWD$/)).toBeInTheDocument()
+  })
+
+  // Configured but not yet pushing (source offline, or MediaMTX hasn't
+  // connected to the destination yet) — distinct from off and from an error.
+  it('badges an idle destination differently from forwarding', async () => {
+    await renderCard({ forwardState: 'idle' })
+
+    expect(screen.getByText(/○ FWD$/)).toBeInTheDocument()
+  })
+
+  it('badges a forward error', async () => {
+    await renderCard({ forwardState: 'error' })
+
+    expect(screen.getByText(/● FWD!$/)).toBeInTheDocument()
+  })
+
+  it('shows no FWD badge when nothing is configured', async () => {
+    await renderCard({ forwardState: 'off' })
+
+    expect(screen.getByText('stream1')).toBeInTheDocument()
+    expect(screen.queryByText(/FWD/)).not.toBeInTheDocument()
+  })
+
+  it('offers to edit forwarding from the actions menu', async () => {
+    const view = await renderCard({ forwardState: 'off' })
+    await view.user.click(screen.getByRole('button', { name: 'Stream actions' }))
+
+    const link = screen.getByRole('menuitem', { name: 'Edit forwarding' })
+    expect(link).toHaveAttribute('href', '/config/mediamtx/paths/stream1?section=forwarding')
   })
 })
 

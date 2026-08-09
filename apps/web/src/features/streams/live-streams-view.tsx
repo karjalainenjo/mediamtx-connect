@@ -116,6 +116,7 @@ export function LiveStreamsView({
             streamName={stream.name}
             readyTime={stream.readyTime}
             recordState={stream.recordState}
+            forwardState={stream.forwardState}
             codecs={stream.codecs}
             viewers={stream.viewers}
             snapshotMtime={stream.snapshotMtime}

@@ -152,6 +152,17 @@ export const PATH_SECTIONS: SectionDef<PathDefaultsFormData>[] = [
       { name: 'recordDeleteAfter', kind: 'text' },
     ],
   },
+  // MediaMTX's `forward`: push this path's own stream out to another RTSP/
+  // RTMP/SRT server. A plain list field like logDestinations — each entry is
+  // a destination URL; api translates to/from MediaMTX's `{dest}[]` wire shape
+  // (apps/api/src/mediamtx.ts). No enable switch: unlike `record`, MediaMTX has
+  // no separate on/off distinct from the destination list itself — the list
+  // *is* the setting, so the card shows live status but doesn't toggle it (see
+  // stream-card.tsx, which links here instead).
+  {
+    id: 'forwarding',
+    fields: [{ name: 'forward', kind: 'list' }],
+  },
   // Path-scoped hooks, in MediaMTX's own lifecycle order. `hooks` is taken by
   // the global scope's connect/disconnect commands, which are a different set.
   // Writing any runOn* key makes MediaMTX re-create the path to arm the hook,

@@ -127,8 +127,13 @@
         "copyPublishUrls": "Salin URL publikasi",
         "shareEmbed": "Bagikan & sematkan…",
         "editPathConfig": "Ubah konfigurasi path",
-        "editHooks": "Ubah hooks"
-      }
+        "editHooks": "Ubah hooks",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Perekaman",
         "pathHooks": "Hooks Jalur",
-        "source": "Sumber"
+        "source": "Sumber",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Keluaran log, batas waktu, dan batas global.",
@@ -383,7 +389,8 @@
         "srt": "Publikasikan dan baca aliran melalui SRT.",
         "recording": "Rekam aliran ke disk.",
         "pathHooks": "Perintah yang dijalankan MediaMTX pada peristiwa siklus hidup jalur itu sendiri.",
-        "source": "Dari mana stream path ini berasal."
+        "source": "Dari mana stream path ini berasal.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Menyimpan hook akan memulai ulang jalur dan memutus koneksi publisher-nya — aliran terhenti sampai publisher terhubung kembali."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Mulai ulang perintah jika berhenti.",
         "runOnUnread": "Perintah yang dijalankan saat klien berhenti membaca jalur ini.",
         "runOnRecordSegmentCreate": "Perintah yang dijalankan saat segmen rekaman dibuat.",
-        "runOnRecordSegmentComplete": "Perintah yang dijalankan saat segmen rekaman selesai."
+        "runOnRecordSegmentComplete": "Perintah yang dijalankan saat segmen rekaman selesai.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "Konfigurasi MediaMTX disimpan",

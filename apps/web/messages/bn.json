@@ -127,8 +127,13 @@
         "copyPublishUrls": "পাবলিশ URL কপি করুন",
         "shareEmbed": "শেয়ার ও এম্বেড…",
         "editPathConfig": "পাথ কনফিগ সম্পাদনা করুন",
-        "editHooks": "Hooks সম্পাদনা করুন"
-      }
+        "editHooks": "Hooks সম্পাদনা করুন",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "রেকর্ডিং",
         "pathHooks": "পাথ Hooks",
-        "source": "উৎস"
+        "source": "উৎস",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "লগ আউটপুট, টাইমআউট এবং গ্লোবাল সীমা।",
@@ -383,7 +389,8 @@
         "srt": "SRT-এর মাধ্যমে স্ট্রিম প্রকাশ করুন ও পড়ুন।",
         "recording": "স্ট্রিম ডিস্কে রেকর্ড করুন।",
         "pathHooks": "পাথের নিজস্ব লাইফসাইকেল ইভেন্টে MediaMTX যে কমান্ডগুলি চালায়।",
-        "source": "এই পাথের স্ট্রিম কোথা থেকে আসে।"
+        "source": "এই পাথের স্ট্রিম কোথা থেকে আসে।",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "হুক সেভ করলে পাথ পুনরায় চালু হয় এবং তার প্রকাশকের সংযোগ বিচ্ছিন্ন হয় — প্রকাশক পুনরায় সংযুক্ত না হওয়া পর্যন্ত স্ট্রিম বন্ধ থাকবে।"
@@ -494,7 +501,8 @@
         "runOnReadRestart": "কমান্ড বন্ধ হয়ে গেলে পুনরায় চালু করুন।",
         "runOnUnread": "কোনো ক্লায়েন্ট এই পাথ পড়া বন্ধ করলে চালানোর কমান্ড।",
         "runOnRecordSegmentCreate": "রেকর্ডিং সেগমেন্ট তৈরি হলে চালানোর কমান্ড।",
-        "runOnRecordSegmentComplete": "রেকর্ডিং সেগমেন্ট সম্পূর্ণ হলে চালানোর কমান্ড।"
+        "runOnRecordSegmentComplete": "রেকর্ডিং সেগমেন্ট সম্পূর্ণ হলে চালানোর কমান্ড।",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "MediaMTX কনফিগ সংরক্ষিত হয়েছে",

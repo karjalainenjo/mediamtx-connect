@@ -127,8 +127,13 @@
         "copyPublishUrls": "Αντιγραφή URL δημοσίευσης",
         "shareEmbed": "Κοινοποίηση και ενσωμάτωση…",
         "editPathConfig": "Επεξεργασία ρύθμισης διαδρομής",
-        "editHooks": "Επεξεργασία hooks"
-      }
+        "editHooks": "Επεξεργασία hooks",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Εγγραφή",
         "pathHooks": "Hooks διαδρομής",
-        "source": "Πηγή"
+        "source": "Πηγή",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Έξοδος καταγραφής, χρονικά όρια και καθολικά όρια.",
@@ -383,7 +389,8 @@
         "srt": "Δημοσίευση και ανάγνωση ροών μέσω SRT.",
         "recording": "Εγγραφή ροών στον δίσκο.",
         "pathHooks": "Εντολές που εκτελεί το MediaMTX στα συμβάντα κύκλου ζωής της ίδιας της διαδρομής.",
-        "source": "Από πού προέρχεται η ροή αυτής της διαδρομής."
+        "source": "Από πού προέρχεται η ροή αυτής της διαδρομής.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Η αποθήκευση ενός hook επανεκκινεί τη διαδρομή και αποσυνδέει τον εκδότη της — η ροή διακόπτεται μέχρι ο εκδότης να επανασυνδεθεί."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Επανεκκίνηση της εντολής αν τερματιστεί.",
         "runOnUnread": "Εντολή που εκτελείται όταν ένας πελάτης σταματά να διαβάζει αυτή τη διαδρομή.",
         "runOnRecordSegmentCreate": "Εντολή που εκτελείται όταν δημιουργείται ένα τμήμα εγγραφής.",
-        "runOnRecordSegmentComplete": "Εντολή που εκτελείται όταν ολοκληρώνεται ένα τμήμα εγγραφής."
+        "runOnRecordSegmentComplete": "Εντολή που εκτελείται όταν ολοκληρώνεται ένα τμήμα εγγραφής.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "Οι ρυθμίσεις MediaMTX αποθηκεύτηκαν",

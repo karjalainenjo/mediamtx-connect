@@ -97,6 +97,7 @@ Varje path MediaMTX känner till, i ett rutnät med 2 till 4 kolumner.
 - **Live-telemetri.** Codecar, antal tittare och drifttid, direkt ur path-listan.
 - **Ärlig inspelningsstatus.** Korten visar om en ström *faktiskt* spelar in; en status Connect inte kunde läsa kallas okänd, aldrig av.
 - **Publiceringsadresser till urklipp.** RTSP, RTMP och SRT, byggda av serverns egna lyssnaradresser.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Inspelningar
 
@@ -111,6 +112,7 @@ Varje path MediaMTX känner till, i ett rutnät med 2 till 4 kolumner.
 - **Path defaults och overrides per path**, på de scope MediaMTX serverar dem från. Att spara en ström som täcks av ett jokertecken skriver en gles post, så orörda nycklar fortsätter ärva.
 - **Alla 15 `runOn*`-hooks**, med varning där ett sparande startar om path:en.
 - **Glesa skrivningar** — bara de nycklar du ändrat.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Drift
 

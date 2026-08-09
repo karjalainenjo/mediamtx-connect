@@ -96,6 +96,7 @@ Every path MediaMTX knows, in a 2–4 column grid.
 - **Snapshots while idle.** A background job keeps a recent frame on every card, with its age on the pill.
 - **Live telemetry.** Codecs, viewer count, and uptime, straight from the path list.
 - **Honest record state.** Cards show whether a stream is *effectively* recording; a state Connect couldn't read says unknown, never off.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 - **Publish URLs on the clipboard.** RTSP, RTMP, and SRT, built from the server's own listen addresses.
 
 ### Recordings
@@ -108,7 +109,7 @@ Every path MediaMTX knows, in a 2–4 column grid.
 ### Configuration, without YAML
 
 - **The whole server config** — 65 typed, validated controls across Logging, API, Hooks, RTSP, RTMP, HLS, WebRTC, and SRT.
-- **Path defaults and per-path overrides**, on the scopes MediaMTX serves them from. Saving a wildcard-backed stream writes a sparse entry, so untouched keys keep tracking the defaults.
+- **Path defaults and per-path overrides**, on the scopes MediaMTX serves them from, including a Forwarding section for `forward` (push a stream out to another RTSP/RTMP/SRT server). Saving a wildcard-backed stream writes a sparse entry, so untouched keys keep tracking the defaults.
 - **All 15 `runOn*` hooks**, with a warning where saving restarts the path.
 - **Sparse writes** — only the keys you changed.
 

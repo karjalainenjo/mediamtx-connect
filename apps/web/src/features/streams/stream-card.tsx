@@ -1,4 +1,4 @@
-import type { RecordState } from '@connect/contract'
+import type { ForwardState, RecordState } from '@connect/contract'
 import type { PlaybackMode, PlaybackProtocol } from '@/lib/playback'
 import type { PublishTarget } from '@/lib/publish'
 
@@ -53,6 +53,12 @@ export interface StreamCardProps {
    * defaults. `unknown` when the API couldn't read the config entry.
    */
   recordState: RecordState
+  /**
+   * Live forward status, straight off `/v3/paths/forward/list` — not config,
+   * so unlike `recordState` there is no inherited/overridden distinction and
+   * no card-level toggle (see the Forwarding config section for why).
+   */
+  forwardState: ForwardState
   viewers?: number
   /** When the idle card's snapshot was captured. Null until the first capture. */
   snapshotMtime?: Date | null
@@ -85,6 +91,7 @@ export function StreamCard({
   resolution,
   bitrate,
   recordState,
+  forwardState,
   viewers,
   snapshotMtime,
 }: StreamCardProps) {
@@ -191,6 +198,12 @@ export function StreamCard({
 
   const protocolLabel = { webrtc: t('protocolWebrtc'), hls: t('protocolHls') }
   const recordLabel = { on: t('menu.recordOn'), off: t('menu.recordOff'), unknown: t('menu.recordUnknown') }
+  const forwardIndicator = {
+    forwarding: { label: t('fwdIndicator'), className: 'text-live-foreground' },
+    idle: { label: t('fwdIndicatorIdle'), className: 'text-faint' },
+    error: { label: t('fwdIndicatorError'), className: 'text-warning' },
+    unknown: { label: t('fwdIndicatorUnknown'), className: 'text-warning' },
+  }
   // LOW-LAT is an explicit ask for WebRTC. Landing on HLS anyway is a fine
   // outcome — a playing stream beats a black card — but it isn't what was
   // asked for, so say so rather than let the pill quietly read HLS. AUTO
@@ -320,6 +333,12 @@ export function StreamCard({
                 {shownRecordState === 'on' ? t('recIndicator') : t('recIndicatorUnknown')}
               </span>
             )}
+            {forwardState !== 'off' && (
+              <span className={cn('whitespace-nowrap', forwardIndicator[forwardState].className)}>
+                {' '}
+                {forwardIndicator[forwardState].label}
+              </span>
+            )}
           </p>
         </div>
 
@@ -382,6 +401,16 @@ export function StreamCard({
                   search={{ section: 'pathHooks' }}
                 >
                   {t('menu.editHooks')}
+                </Link>
+              </DropdownMenuItem>
+              {/* Same deep-link pattern as "Edit hooks": no card-level toggle
+                  for forward (unlike record), so this is the only action. */}
+              <DropdownMenuItem asChild>
+                <Link
+                  href={`/config/mediamtx/paths/${encodeURIComponent(streamName)}`}
+                  search={{ section: 'forwarding' }}
+                >
+                  {t('menu.editForwarding')}
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>

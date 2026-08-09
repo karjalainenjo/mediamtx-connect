@@ -97,6 +97,7 @@ MediaMTX가 알고 있는 모든 path를 2~4열 그리드로.
 - **실시간 텔레메트리.** 코덱, 시청자 수, 가동 시간을 path 목록에서 그대로.
 - **정직한 녹화 상태.** 카드는 스트림이 *실제로* 녹화 중인지 보여 줍니다. Connect가 읽지 못한 상태는 꺼짐이 아니라 알 수 없음입니다.
 - **퍼블리시 URL을 클립보드로.** RTSP·RTMP·SRT를 서버 자신의 리슨 주소로 만들어 냅니다.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### 녹화
 
@@ -111,6 +112,7 @@ MediaMTX가 알고 있는 모든 path를 2~4열 그리드로.
 - **path 기본값과 path별 오버라이드**를 MediaMTX가 제공하는 스코프에서. 와일드카드로 덮인 스트림을 저장하면 희소 항목이 기록되어, 건드리지 않은 키는 계속 상속됩니다.
 - **15개 `runOn*` 훅 전부.** 저장 시 path가 재시작되는 곳에는 경고가 붙습니다.
 - **희소 쓰기** — 바꾼 키만.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### 운영
 

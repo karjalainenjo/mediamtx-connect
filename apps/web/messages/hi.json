@@ -127,8 +127,13 @@
         "copyPublishUrls": "प्रकाशन URL कॉपी करें",
         "shareEmbed": "साझा और एम्बेड करें…",
         "editPathConfig": "पाथ कॉन्फ़िगरेशन संपादित करें",
-        "editHooks": "Hooks संपादित करें"
-      }
+        "editHooks": "Hooks संपादित करें",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "रिकॉर्डिंग",
         "pathHooks": "पथ Hooks",
-        "source": "स्रोत"
+        "source": "स्रोत",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "लॉग आउटपुट, टाइमआउट और ग्लोबल सीमाएँ।",
@@ -383,7 +389,8 @@
         "srt": "SRT पर स्ट्रीम प्रकाशित करें और पढ़ें।",
         "recording": "स्ट्रीम को डिस्क पर रिकॉर्ड करें।",
         "pathHooks": "पाथ के अपने लाइफ़साइकिल इवेंट पर MediaMTX द्वारा चलाए जाने वाले कमांड।",
-        "source": "इस पाथ की स्ट्रीम कहाँ से आती है।"
+        "source": "इस पाथ की स्ट्रीम कहाँ से आती है।",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "हुक सहेजने पर पाथ पुनः प्रारंभ होता है और उसका प्रकाशक डिस्कनेक्ट हो जाता है — प्रकाशक के दोबारा कनेक्ट होने तक स्ट्रीम बंद रहेगी।"
@@ -494,7 +501,8 @@
         "runOnReadRestart": "कमांड बंद हो जाए तो उसे पुनः आरंभ करें।",
         "runOnUnread": "किसी क्लाइंट के इस पाथ को पढ़ना बंद करने पर चलाया जाने वाला कमांड।",
         "runOnRecordSegmentCreate": "रिकॉर्डिंग सेगमेंट बनने पर चलाया जाने वाला कमांड।",
-        "runOnRecordSegmentComplete": "रिकॉर्डिंग सेगमेंट पूरा होने पर चलाया जाने वाला कमांड।"
+        "runOnRecordSegmentComplete": "रिकॉर्डिंग सेगमेंट पूरा होने पर चलाया जाने वाला कमांड।",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "MediaMTX कॉन्फ़िगरेशन सहेजा गया",

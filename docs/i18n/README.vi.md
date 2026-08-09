@@ -97,6 +97,7 @@ Mọi path mà MediaMTX biết, trong lưới 2 đến 4 cột.
 - **Đo lường trực tiếp.** Codec, số người xem và thời gian trực tuyến, lấy thẳng từ danh sách path.
 - **Trạng thái ghi trung thực.** Thẻ cho biết luồng có đang ghi *trên thực tế* hay không; trạng thái mà Connect không đọc được sẽ là chưa rõ, chứ không phải tắt.
 - **URL phát lên vào clipboard.** RTSP, RTMP và SRT, dựng từ chính địa chỉ lắng nghe của máy chủ.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Bản ghi
 
@@ -111,6 +112,7 @@ Mọi path mà MediaMTX biết, trong lưới 2 đến 4 cột.
 - **Path defaults và ghi đè theo từng path**, trên đúng phạm vi mà MediaMTX phục vụ chúng. Lưu một luồng nằm dưới ký tự đại diện sẽ ghi một mục thưa, nên những khóa bạn không đụng tới vẫn kế thừa.
 - **Đủ cả 15 hook `runOn*`**, kèm cảnh báo ở nơi việc lưu sẽ khởi động lại path.
 - **Ghi thưa** — chỉ những khóa bạn đã đổi.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Vận hành
 

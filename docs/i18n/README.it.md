@@ -97,6 +97,7 @@ Tutti i path noti a MediaMTX, in una griglia da 2 a 4 colonne.
 - **Telemetria dal vivo.** Codec, spettatori e uptime, direttamente dalla lista dei path.
 - **Stato di registrazione onesto.** Le card mostrano se uno stream sta registrando *davvero*; uno stato che Connect non ha potuto leggere dice sconosciuto, mai spento.
 - **URL di pubblicazione negli appunti.** RTSP, RTMP e SRT, costruiti dagli indirizzi di ascolto del server stesso.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Registrazioni
 
@@ -111,6 +112,7 @@ Tutti i path noti a MediaMTX, in una griglia da 2 a 4 colonne.
 - **Path defaults e override per path**, sugli scope da cui MediaMTX li serve. Salvare uno stream coperto da wildcard scrive una voce sparsa, così le chiavi non toccate continuano a ereditare.
 - **Tutti e 15 gli hook `runOn*`**, con un avviso dove salvare riavvia il path.
 - **Scritture sparse** — solo le chiavi che hai cambiato.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Esercizio
 

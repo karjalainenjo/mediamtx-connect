@@ -17,6 +17,8 @@ function stream(name: string, over: Partial<Stream> = {}): Stream {
     name,
     readyTime: '2026-07-27T10:00:00Z',
     recordState: 'off',
+    forwardState: 'off',
+    forwardCount: 0,
     codecs: [],
     viewers: 0,
     snapshotMtime: null,

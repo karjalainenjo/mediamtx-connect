@@ -127,8 +127,13 @@
         "copyPublishUrls": "Kopiera publicerings-URL:er",
         "shareEmbed": "Dela & bädda in…",
         "editPathConfig": "Redigera sökvägskonfiguration",
-        "editHooks": "Redigera hooks"
-      }
+        "editHooks": "Redigera hooks",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Inspelning",
         "pathHooks": "Sökvägshooks",
-        "source": "Källa"
+        "source": "Källa",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Loggutdata, tidsgränser och globala begränsningar.",
@@ -383,7 +389,8 @@
         "srt": "Publicera och läs strömmar via SRT.",
         "recording": "Spela in strömmar till disk.",
         "pathHooks": "Kommandon som MediaMTX kör vid sökvägens egna livscykelhändelser.",
-        "source": "Var strömmen för den här sökvägen kommer ifrån."
+        "source": "Var strömmen för den här sökvägen kommer ifrån.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Att spara en hook startar om sökvägen och kopplar från dess utgivare — strömmen försvinner tills utgivaren ansluter igen."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Starta om kommandot om det avslutas.",
         "runOnUnread": "Kommando som körs när en klient slutar läsa denna sökväg.",
         "runOnRecordSegmentCreate": "Kommando som körs när ett inspelningssegment skapas.",
-        "runOnRecordSegmentComplete": "Kommando som körs när ett inspelningssegment är färdigt."
+        "runOnRecordSegmentComplete": "Kommando som körs när ett inspelningssegment är färdigt.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "MediaMTX-konfigurationen har sparats",

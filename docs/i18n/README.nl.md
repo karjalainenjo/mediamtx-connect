@@ -97,6 +97,7 @@ Elk path dat MediaMTX kent, in een raster van 2 tot 4 kolommen.
 - **Live telemetrie.** Codecs, aantal kijkers en uptime, rechtstreeks uit de path-lijst.
 - **Eerlijke opnamestatus.** Kaarten tonen of een stream *daadwerkelijk* opneemt; een status die Connect niet kon lezen heet onbekend, nooit uit.
 - **Publicatie-URL's op het klembord.** RTSP, RTMP en SRT, gebouwd uit de eigen luisteradressen van de server.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Opnames
 
@@ -111,6 +112,7 @@ Elk path dat MediaMTX kent, in een raster van 2 tot 4 kolommen.
 - **Path defaults en overrides per path**, op de scopes waar MediaMTX ze vandaan serveert. Een stream onder een wildcard opslaan schrijft een spaarzame entry, zodat onaangeroerde sleutels blijven erven.
 - **Alle 15 `runOn*`-hooks**, met een waarschuwing waar opslaan het path herstart.
 - **Spaarzame writes** — alleen de sleutels die je wijzigde.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Beheer
 

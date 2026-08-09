@@ -97,6 +97,7 @@ docker compose up -d
 - **Ζωντανή τηλεμετρία.** Codecs, αριθμός θεατών και χρόνος λειτουργίας, κατευθείαν από τη λίστα των path.
 - **Τίμια κατάσταση εγγραφής.** Οι κάρτες δείχνουν αν μια ροή γράφει *πραγματικά*· μια κατάσταση που δεν μπόρεσε να διαβάσει το Connect λέγεται άγνωστη, ποτέ ανενεργή.
 - **URL δημοσίευσης στο πρόχειρο.** RTSP, RTMP και SRT, χτισμένα από τις ίδιες τις διευθύνσεις ακρόασης του server.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Εγγραφές
 
@@ -111,6 +112,7 @@ docker compose up -d
 - **Path defaults και παρακάμψεις ανά path**, στα εύρη από τα οποία τα σερβίρει το MediaMTX. Η αποθήκευση μιας ροής που καλύπτεται από wildcard γράφει μια αραιή εγγραφή, οπότε τα κλειδιά που δεν αγγίξατε συνεχίζουν να κληρονομούν.
 - **Και τα 15 hooks `runOn*`**, με προειδοποίηση εκεί όπου η αποθήκευση επανεκκινεί το path.
 - **Αραιές εγγραφές** — μόνο τα κλειδιά που αλλάξατε.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Λειτουργία
 

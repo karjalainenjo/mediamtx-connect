@@ -97,6 +97,7 @@ MediaMTX जिन-जिन path को जानता है, 2 से 4 क�
 - **जीवंत टेलीमेट्री।** कोडेक, दर्शकों की संख्या और ऑनलाइन समय — सीधे path सूची से।
 - **ईमानदार रिकॉर्डिंग स्थिति।** कार्ड बताते हैं कि स्ट्रीम *वास्तव में* रिकॉर्ड हो रही है या नहीं; जो स्थिति Connect पढ़ न सका वह अज्ञात कहलाती है, बंद कभी नहीं।
 - **पब्लिश URL सीधे क्लिपबोर्ड में।** RTSP, RTMP और SRT, सर्वर के अपने लिसन पतों से बने।
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### रिकॉर्डिंग
 
@@ -111,6 +112,7 @@ MediaMTX जिन-जिन path को जानता है, 2 से 4 क�
 - **path defaults और हर path के अपने ओवरराइड**, उन्हीं दायरों पर जहाँ से MediaMTX उन्हें परोसता है। वाइल्डकार्ड से ढकी स्ट्रीम सहेजने पर एक विरल प्रविष्टि लिखी जाती है, इसलिए बिना छुई कुंजियाँ विरासत में मिलती रहती हैं।
 - **सभी 15 `runOn*` हुक**, और जहाँ सहेजने से path दोबारा शुरू होता है वहाँ चेतावनी।
 - **विरल लेखन** — सिर्फ़ वही कुंजियाँ जो आपने बदलीं।
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### संचालन
 

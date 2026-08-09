@@ -127,8 +127,13 @@
         "copyPublishUrls": "Publish-URLs kopieren",
         "shareEmbed": "Teilen & einbetten…",
         "editPathConfig": "Pfad-Konfiguration bearbeiten",
-        "editHooks": "Hooks bearbeiten"
-      }
+        "editHooks": "Hooks bearbeiten",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Aufzeichnung",
         "pathHooks": "Pfad-Hooks",
-        "source": "Quelle"
+        "source": "Quelle",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Log-Ausgabe, Timeouts und globale Grenzwerte.",
@@ -383,7 +389,8 @@
         "srt": "Streams über SRT veröffentlichen und lesen.",
         "recording": "Streams auf die Festplatte aufzeichnen.",
         "pathHooks": "Befehle, die MediaMTX bei den Lebenszyklus-Ereignissen eines Pfads ausführt.",
-        "source": "Woher der Stream dieses Pfads kommt."
+        "source": "Woher der Stream dieses Pfads kommt.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Das Speichern eines Hooks startet den Pfad neu und trennt seinen Publisher — der Stream fällt aus, bis der Publisher sich wieder verbindet."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Befehl neu starten, wenn er beendet wird.",
         "runOnUnread": "Befehl, der ausgeführt wird, wenn ein Client aufhört, diesen Pfad zu lesen.",
         "runOnRecordSegmentCreate": "Befehl, der ausgeführt wird, wenn ein Aufzeichnungssegment erstellt wird.",
-        "runOnRecordSegmentComplete": "Befehl, der ausgeführt wird, wenn ein Aufzeichnungssegment abgeschlossen ist."
+        "runOnRecordSegmentComplete": "Befehl, der ausgeführt wird, wenn ein Aufzeichnungssegment abgeschlossen ist.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "MediaMTX-Konfiguration gespeichert",

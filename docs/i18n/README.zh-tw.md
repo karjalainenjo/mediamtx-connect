@@ -97,6 +97,7 @@ MediaMTX 已知的每一條 path，以 2 至 4 欄格狀排列。
 - **即時遙測。** 編解碼、觀看人數與上線時間，直接取自 path 清單。
 - **誠實的錄影狀態。** 卡片顯示串流是否*實際上*在錄影；Connect 讀不到的狀態顯示為未知，絕不顯示為關閉。
 - **推流網址一鍵複製。** RTSP、RTMP 與 SRT，由伺服器自己的監聽位址組出。
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### 錄影
 
@@ -111,6 +112,7 @@ MediaMTX 已知的每一條 path，以 2 至 4 欄格狀排列。
 - **path 預設值與逐 path 覆寫**，落在 MediaMTX 提供它們的範圍上。儲存由萬用字元涵蓋的串流會寫入一筆稀疏項目，沒改動的鍵繼續繼承。
 - **全部 15 個 `runOn*` hook**，凡是儲存後會重啟 path 的地方都有提示。
 - **稀疏寫入** —— 只送出你改過的鍵。
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### 維運
 

@@ -127,8 +127,13 @@
         "copyPublishUrls": "Publicatie-URL's kopiëren",
         "shareEmbed": "Delen & insluiten…",
         "editPathConfig": "Padconfiguratie bewerken",
-        "editHooks": "Hooks bewerken"
-      }
+        "editHooks": "Hooks bewerken",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Opnemen",
         "pathHooks": "Pad-hooks",
-        "source": "Bron"
+        "source": "Bron",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Loguitvoer, time-outs en globale limieten.",
@@ -383,7 +389,8 @@
         "srt": "Streams publiceren en lezen via SRT.",
         "recording": "Neem streams op naar schijf.",
         "pathHooks": "Opdrachten die MediaMTX uitvoert bij de levenscyclusgebeurtenissen van een pad zelf.",
-        "source": "Waar de stream van dit pad vandaan komt."
+        "source": "Waar de stream van dit pad vandaan komt.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Een hook opslaan herstart het pad en verbreekt de verbinding met de publisher — de stream valt weg tot de publisher opnieuw verbindt."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Start de opdracht opnieuw wanneer deze wordt afgesloten.",
         "runOnUnread": "Opdracht die wordt uitgevoerd wanneer een client stopt met het lezen van dit pad.",
         "runOnRecordSegmentCreate": "Opdracht die wordt uitgevoerd wanneer een opnamesegment wordt aangemaakt.",
-        "runOnRecordSegmentComplete": "Opdracht die wordt uitgevoerd wanneer een opnamesegment is voltooid."
+        "runOnRecordSegmentComplete": "Opdracht die wordt uitgevoerd wanneer een opnamesegment is voltooid.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "MediaMTX-configuratie opgeslagen",

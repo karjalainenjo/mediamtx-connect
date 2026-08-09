@@ -97,6 +97,7 @@ docker compose up -d
 - **ค่าวัดแบบสด** โคเดก จำนวนผู้ชม และเวลาออนไลน์ มาจากรายการ path ตรง ๆ
 - **สถานะการบันทึกที่ตรงไปตรงมา** การ์ดบอกว่าสตรีมกำลังบันทึก*จริง*หรือไม่ ส่วนสถานะที่ Connect อ่านไม่ได้จะเรียกว่าไม่ทราบ ไม่ใช่ปิด
 - **คัดลอก URL สำหรับส่งสตรีม** RTSP, RTMP และ SRT สร้างจากที่อยู่รับฟังของเซิร์ฟเวอร์เอง
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### ไฟล์บันทึก
 
@@ -111,6 +112,7 @@ docker compose up -d
 - **path defaults และค่าทับของแต่ละ path** อยู่บนขอบเขตที่ MediaMTX ให้บริการจริง การบันทึกสตรีมที่ถูกครอบด้วยไวลด์การ์ดจะเขียนรายการแบบเบาบาง คีย์ที่ไม่ได้แตะจึงยังสืบทอดต่อไป
 - **ฮุก `runOn*` ครบทั้ง 15 ตัว** พร้อมคำเตือนตรงจุดที่การบันทึกจะรีสตาร์ต path
 - **เขียนแบบเบาบาง** — เฉพาะคีย์ที่คุณแก้
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### การดูแลระบบ
 

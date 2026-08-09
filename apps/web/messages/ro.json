@@ -127,8 +127,13 @@
         "copyPublishUrls": "Copiază URL-urile de publicare",
         "shareEmbed": "Partajează și încorporează…",
         "editPathConfig": "Editează configurația căii",
-        "editHooks": "Editează hook-urile"
-      }
+        "editHooks": "Editează hook-urile",
+        "editForwarding": "Edit forwarding"
+      },
+      "fwdIndicator": "· ● FWD",
+      "fwdIndicatorIdle": "· ○ FWD",
+      "fwdIndicatorError": "· ● FWD!",
+      "fwdIndicatorUnknown": "· ○ FWD?"
     }
   },
   "Recordings": {
@@ -370,7 +375,8 @@
         "srt": "SRT",
         "recording": "Înregistrare",
         "pathHooks": "Hook-uri de cale",
-        "source": "Sursă"
+        "source": "Sursă",
+        "forwarding": "Forwarding"
       },
       "sectionDescriptions": {
         "logging": "Ieșirea jurnalelor, timpii limită și limitele globale.",
@@ -383,7 +389,8 @@
         "srt": "Publicați și citiți fluxuri prin SRT.",
         "recording": "Înregistrează fluxurile pe disc.",
         "pathHooks": "Comenzi pe care MediaMTX le rulează la evenimentele din ciclul de viață al căii.",
-        "source": "De unde vine fluxul acestei căi."
+        "source": "De unde vine fluxul acestei căi.",
+        "forwarding": "Push this stream out to another RTSP, RTMP, or SRT server."
       },
       "sectionWarnings": {
         "pathHooks": "Salvarea unui hook repornește calea și deconectează sursa care publică — fluxul se întrerupe până când aceasta se reconectează."
@@ -494,7 +501,8 @@
         "runOnReadRestart": "Repornește comanda dacă se încheie.",
         "runOnUnread": "Comandă de rulat când un client încetează să citească această cale.",
         "runOnRecordSegmentCreate": "Comandă de rulat când este creat un segment de înregistrare.",
-        "runOnRecordSegmentComplete": "Comandă de rulat când un segment de înregistrare este complet."
+        "runOnRecordSegmentComplete": "Comandă de rulat când un segment de înregistrare este complet.",
+        "forward": "Destination(s) to forward this stream to, one per line: rtsp://host:port/path, rtmp://host:port/app#key, or srt://host:port?streamid=..."
       },
       "toasts": {
         "success": "Configurarea MediaMTX a fost salvată",

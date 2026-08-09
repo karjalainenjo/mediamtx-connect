@@ -97,6 +97,7 @@ Fiecare path pe care îl cunoaște MediaMTX, într-o grilă de 2 până la 4 col
 - **Telemetrie live.** Codecuri, spectatori și timp de funcționare, direct din lista de path.
 - **Stare de înregistrare cinstită.** Cardurile arată dacă un flux înregistrează *efectiv*; o stare pe care Connect nu a putut-o citi apare drept necunoscută, nu drept oprită.
 - **URL-uri de publicare în clipboard.** RTSP, RTMP și SRT, construite din adresele de ascultare ale serverului însuși.
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### Înregistrări
 
@@ -111,6 +112,7 @@ Fiecare path pe care îl cunoaște MediaMTX, într-o grilă de 2 până la 4 col
 - **Path defaults și suprascrieri per path**, pe domeniile de unde MediaMTX le servește. Salvarea unui flux acoperit de wildcard scrie o intrare rară, așa că cheile neatinse continuă să moștenească.
 - **Toate cele 15 hook-uri `runOn*`**, cu avertisment acolo unde salvarea repornește path-ul.
 - **Scrieri rare** — doar cheile pe care le-ai schimbat.
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### Exploatare
 

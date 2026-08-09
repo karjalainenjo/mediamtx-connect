@@ -5,7 +5,7 @@ import { getAppConfig } from './config-store'
 import { captureSnapshot } from './jobs'
 import { mediaMtxApi, MediaMtxError } from './mediamtx'
 import { latestScreenshotMtimeFor } from './recordings-fs'
-import { router } from './router'
+import { aggregateForwardState, router } from './router'
 
 // Factories (not automock) so the real modules never load — config-store pulls in
 // env.ts, which validates process.env at import time.
@@ -39,6 +39,7 @@ const CONFIG = {
 const api = {
   pathsList: vi.fn(),
   pathsGet: vi.fn(),
+  pathsForwardList: vi.fn(),
   configGlobalGet: vi.fn(),
   configPathsList: vi.fn(),
   configPathGet: vi.fn(),
@@ -51,11 +52,30 @@ function wildcardPaths(...names: string[]): MediaMtxPath[] {
   return names.map(name => ({ name, confName: 'all_others', readyTime: '2026-07-16T10:00:00Z' }))
 }
 
+describe('aggregateForwardState', () => {
+  it('is off with no destinations', () => {
+    expect(aggregateForwardState([])).toBe('off')
+  })
+
+  it('is idle when every destination is idle', () => {
+    expect(aggregateForwardState([{ state: 'idle' }, { state: 'idle' }])).toBe('idle')
+  })
+
+  it('is forwarding when at least one destination is', () => {
+    expect(aggregateForwardState([{ state: 'idle' }, { state: 'forwarding' }])).toBe('forwarding')
+  })
+
+  it('is error when any destination errors, even alongside a forwarding one', () => {
+    expect(aggregateForwardState([{ state: 'forwarding' }, { state: 'error' }])).toBe('error')
+  })
+})
+
 describe('streams.list record state', () => {
   beforeEach(() => {
     vi.mocked(getAppConfig).mockResolvedValue(CONFIG)
     vi.mocked(mediaMtxApi).mockReturnValue(api as unknown as ReturnType<typeof mediaMtxApi>)
     api.configGlobalGet.mockResolvedValue({ hlsAddress: ':8888' })
+    api.pathsForwardList.mockResolvedValue({ items: [] })
   })
 
   afterEach(() => {
@@ -148,6 +168,82 @@ describe('streams.list record state', () => {
   })
 })
 
+describe('streams.list forward state', () => {
+  beforeEach(() => {
+    vi.mocked(getAppConfig).mockResolvedValue(CONFIG)
+    vi.mocked(mediaMtxApi).mockReturnValue(api as unknown as ReturnType<typeof mediaMtxApi>)
+    api.configGlobalGet.mockResolvedValue({ hlsAddress: ':8888' })
+    api.configPathGet.mockResolvedValue({ record: false })
+  })
+
+  afterEach(() => {
+    vi.resetAllMocks()
+  })
+
+  it('reports off for a path with no forward destinations', async () => {
+    api.pathsList.mockResolvedValue({ items: wildcardPaths('stream1') })
+    api.pathsForwardList.mockResolvedValue({ items: [] })
+
+    const state = await call(router.streams.list, undefined as never)
+
+    expect(state.status === 'connected' && state.streams[0]).toMatchObject({
+      forwardState: 'off',
+      forwardCount: 0,
+    })
+  })
+
+  it('reports forwarding when a destination is actively forwarding', async () => {
+    api.pathsList.mockResolvedValue({ items: wildcardPaths('stream1') })
+    api.pathsForwardList.mockResolvedValue({
+      items: [{ conf: { dest: 'srt://relay:9000' }, state: 'forwarding' }],
+    })
+
+    const state = await call(router.streams.list, undefined as never)
+
+    expect(state.status === 'connected' && state.streams[0]).toMatchObject({
+      forwardState: 'forwarding',
+      forwardCount: 1,
+    })
+  })
+
+  it('reports error when any destination is in error, even if another forwards fine', async () => {
+    api.pathsList.mockResolvedValue({ items: wildcardPaths('stream1') })
+    api.pathsForwardList.mockResolvedValue({
+      items: [
+        { conf: { dest: 'srt://relay-a:9000' }, state: 'forwarding' },
+        { conf: { dest: 'srt://relay-b:9000' }, state: 'error' },
+      ],
+    })
+
+    const state = await call(router.streams.list, undefined as never)
+
+    expect(state.status === 'connected' && state.streams[0]?.forwardState).toBe('error')
+  })
+
+  // Forward workers belong to the running path, not to a shared config entry
+  // (unlike record) — read per stream name, not deduped by confName.
+  it('reads forward status per path name, not per distinct confName', async () => {
+    api.pathsList.mockResolvedValue({ items: wildcardPaths('stream1', 'stream2') })
+    api.pathsForwardList.mockResolvedValue({ items: [] })
+
+    await call(router.streams.list, undefined as never)
+
+    expect(api.pathsForwardList.mock.calls).toEqual([['stream1'], ['stream2']])
+  })
+
+  it('reports forward state as unknown when the read fails, not off', async () => {
+    api.pathsList.mockResolvedValue({ items: wildcardPaths('stream1') })
+    api.pathsForwardList.mockRejectedValue(new Error('MediaMTX GET /paths/forward/list responded 500'))
+
+    const state = await call(router.streams.list, undefined as never)
+
+    expect(state.status === 'connected' && state.streams[0]).toMatchObject({
+      forwardState: 'unknown',
+      forwardCount: 0,
+    })
+  })
+})
+
 describe('streams.snapshot', () => {
   afterEach(() => {
     vi.resetAllMocks()
@@ -174,6 +270,7 @@ describe('streams.list card metadata', () => {
     vi.mocked(mediaMtxApi).mockReturnValue(api as unknown as ReturnType<typeof mediaMtxApi>)
     api.configGlobalGet.mockResolvedValue({ hlsAddress: ':8888' })
     api.configPathGet.mockResolvedValue({ record: false })
+    api.pathsForwardList.mockResolvedValue({ items: [] })
   })
 
   afterEach(() => {

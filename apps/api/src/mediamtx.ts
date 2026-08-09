@@ -37,6 +37,33 @@ export interface MediaMtxPathConfList {
   items?: MediaMtxPathConf[]
 }
 
+// One row of `/v3/paths/forward/list`. `state` is MediaMTX's own word for
+// what a destination is doing right now — `idle` (configured, source isn't
+// ready to push yet), `forwarding`, or `error` — not something this app infers.
+export interface MediaMtxForwardDest {
+  id?: string
+  conf?: { dest?: string }
+  protocol?: string
+  state?: 'idle' | 'forwarding' | 'error'
+  lastError?: string
+}
+
+export interface MediaMtxForwardDestList {
+  pageCount?: number
+  items?: MediaMtxForwardDest[]
+}
+
+// Wire shape for a path's `forward` key is `{dest: string}[]`; the contract
+// holds it as `string[]` so it reuses the plain list-field UI (same as
+// logDestinations, protocols, ...). Translated at this boundary only.
+function toWireForward(forward: string[] | undefined): { dest: string }[] | undefined {
+  return forward?.map(dest => ({ dest }))
+}
+
+function fromWireForward(forward: { dest?: string }[] | undefined): string[] | undefined {
+  return forward?.map(entry => entry.dest ?? '')
+}
+
 // The create body also carries `rtspTransport`, which the per-path editor
 // doesn't surface — only the guided add writes it.
 export type MediaMtxPathCreate = PathConfig & {
@@ -101,36 +128,49 @@ export function mediaMtxApi(config: Pick<AppConfig, 'mediaMtxUrl' | 'mediaMtxApi
         headers: jsonHeaders,
         body: JSON.stringify(conf),
       }),
-    configPathDefaultsGet: () => request<PathDefaults>('/config/pathdefaults/get'),
+    configPathDefaultsGet: async () => {
+      const conf = await request<PathDefaults & { forward?: { dest?: string }[] }>('/config/pathdefaults/get')
+      return { ...conf, forward: fromWireForward(conf.forward) }
+    },
     configPathDefaultsPatch: (conf: PathDefaults) =>
       request<void>('/config/pathdefaults/patch', {
         method: 'PATCH',
         headers: jsonHeaders,
-        body: JSON.stringify(conf),
+        body: JSON.stringify({ ...conf, forward: toWireForward(conf.forward) }),
       }),
 
     configPathsList: () => request<MediaMtxPathConfList>('/config/paths/list'),
     // Returns the entry with path defaults already resolved into it — this is
     // effective config, not the raw override set. Null when no entry exists.
-    configPathGet: (name: string) =>
-      requestOrNull<PathConfig>(`/config/paths/get/${encodeURIComponent(name)}`),
+    configPathGet: async (name: string) => {
+      const conf = await requestOrNull<PathConfig & { forward?: { dest?: string }[] }>(
+        `/config/paths/get/${encodeURIComponent(name)}`,
+      )
+      return conf && { ...conf, forward: fromWireForward(conf.forward) }
+    },
     // Creates an entry for a path that had none. The body is a sparse override:
     // omitted keys keep tracking path defaults, and live sessions are untouched.
     configPathAdd: (name: string, conf: MediaMtxPathCreate) =>
       request<void>(`/config/paths/add/${encodeURIComponent(name)}`, {
         method: 'POST',
         headers: jsonHeaders,
-        body: JSON.stringify(conf),
+        body: JSON.stringify({ ...conf, forward: toWireForward(conf.forward) }),
       }),
     configPathPatch: (name: string, conf: PathConfig) =>
       request<void>(`/config/paths/patch/${encodeURIComponent(name)}`, {
         method: 'PATCH',
         headers: jsonHeaders,
-        body: JSON.stringify(conf),
+        body: JSON.stringify({ ...conf, forward: toWireForward(conf.forward) }),
       }),
     // Removes the entry entirely; the path falls back to the wildcard that
     // covers it. 404 when there is no entry under this name.
     configPathDelete: (name: string) =>
       request<void>(`/config/paths/delete/${encodeURIComponent(name)}`, { method: 'DELETE' }),
+    // Live forward status for one runtime path — not config, so unlike the
+    // calls above this is never translated back into `PathConfig`'s flat
+    // `forward: string[]`. Belongs to the running path (like tracks/readers),
+    // not to a config entry, so it's read by path name, not confName.
+    pathsForwardList: (name: string) =>
+      request<MediaMtxForwardDestList>(`/paths/forward/list?path=${encodeURIComponent(name)}`),
   }
 }

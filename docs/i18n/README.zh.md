@@ -97,6 +97,7 @@ MediaMTX 已知的每条 path，2 到 4 列网格排布。
 - **实时遥测。** 编解码、观看人数和在线时长，直接取自 path 列表。
 - **如实的录制状态。** 卡片显示流是否*实际*在录制；读不到的状态显示为未知，绝不显示为关闭。
 - **推流地址一键复制。** RTSP、RTMP 与 SRT，由服务器自己的监听地址生成。
+- **Forward status.** A second badge shows whether the stream is being pushed out to another RTSP/RTMP/SRT server — forwarding, idle, or erroring — straight off MediaMTX's own `forward` destinations.
 
 ### 录像
 
@@ -111,6 +112,7 @@ MediaMTX 已知的每条 path，2 到 4 列网格排布。
 - **path 默认值与逐 path 覆盖**，落在 MediaMTX 真正提供它们的作用域上。保存通配符覆盖的流会写入一条稀疏条目，未改动的键继续跟随默认值。
 - **全部 15 个 `runOn*` 钩子**，凡是保存后会重启 path 的地方都有提示。
 - **稀疏写入** —— 只提交你改过的键。
+- **Forwarding section.** `forward` — push a stream out to another RTSP/RTMP/SRT server — alongside the other path defaults and per-path overrides.
 
 ### 运维
 
